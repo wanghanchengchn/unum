@@ -1,0 +1,25 @@
+# Dockerfile template for Unum Knative functions
+# This file will be copied to each function's build directory
+
+FROM python:3.8-slim
+
+WORKDIR /app
+
+# Copy all function files
+COPY . /app/
+
+# Install Python dependencies
+RUN pip install --no-cache-dir flask requests cfn-flip pyyaml boto3
+
+# Expose port for Knative
+EXPOSE 8080
+
+# Set environment variable for Flask
+ENV FLASK_APP=flask_wrapper.py
+
+# Run the Flask application
+CMD ["python", "flask_wrapper.py"]
+
+
+
+

@@ -6,6 +6,9 @@ if os.environ['FAAS_PLATFORM'] == 'aws':
     import boto3
 elif os.environ['FAAS_PLATFORM'] =='gcloud':
     from google.cloud import pubsub_v1
+elif os.environ['FAAS_PLATFORM'] == 'knative':
+    import requests
+    import boto3
 
 
 class InvocationBackend(object):
@@ -87,6 +90,42 @@ class AWSLambdaBackend(InvocationBackend):
         ret = response['Payload'].read()
 
         return
+
+
+@InvocationBackend.add_backend('knative')
+class KnativeBackend(InvocationBackend):
+    
+    def __init__(self):
+        try:
+            with open('function-url.yaml', 'r') as f:
+                self.mapping = load_yaml(f.read())
+        except Exception as e:
+            raise e
+    
+    def invoke(self, function, data):
+        '''Given a Unum function name, invoke it via HTTP POST to Knative service
+        '''
+        return self._http_invoke_async(self.mapping[function], data)
+    
+    def _http_invoke_async(self, function_url, data):
+        '''
+        @param function_url string URL of the Knative service
+        @param data dict payload to send
+        '''
+        try:
+            # Knative services expect CloudEvents format, but we'll use simple JSON POST
+            # The lambda_handler in main.py will extract the payload
+            response = requests.post(
+                function_url,
+                json=data,
+                headers={'Content-Type': 'application/json'},
+                timeout=300  # 5 minutes timeout for async invocation
+            )
+            # For async invocation, we don't wait for response
+            return
+        except requests.exceptions.RequestException as e:
+            print(f'[ERROR] Failed to invoke {function_url}: {e}')
+            raise e
 
 
 @InvocationBackend.add_backend('fake')

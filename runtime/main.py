@@ -275,6 +275,10 @@ def lambda_handler(event, context):
 
     elif os.environ['FAAS_PLATFORM'] == 'aws':
         input_data = event
+    
+    elif os.environ['FAAS_PLATFORM'] == 'knative':
+        # Knative/Flask receives JSON directly in request body
+        input_data = event
 
     if unum.debug:
         print(f'[DEBUG] My instance name: {unum.get_my_instance_name(input_data)}. Invocation payload: {input_data}')

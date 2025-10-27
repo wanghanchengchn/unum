@@ -5,3 +5,7 @@ dist/
 *.log
 .aws-sam
 *.old
+unumenv
+knative-build
+function-url.yaml
+common

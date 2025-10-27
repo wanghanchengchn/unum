@@ -8,6 +8,8 @@ if os.environ['FAAS_PLATFORM'] == 'aws':
 elif os.environ['FAAS_PLATFORM'] =='gcloud':
     from google.cloud import firestore
     from google.cloud import exceptions as gcloudexceptions
+else:
+    import boto3
 
 class UnumIntermediaryDataStore(object):
     
