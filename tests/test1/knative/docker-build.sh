@@ -71,7 +71,7 @@ echo "⚠ IMPORTANT: Update your service-A.yaml and service-B.yaml"
 echo "   Change image to: $DOCKERHUB_USERNAME/unum-test1-a:latest"
 echo "   Change image to: $DOCKERHUB_USERNAME/unum-test1-b:latest"
 echo ""
-echo "Next step: Update YAML files and deploy with ./knative/deploy.sh"
+echo "Next step: Update YAML files and deploy with ./knative/deploy-complete.sh"
 echo "=========================================="
 
 
