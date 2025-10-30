@@ -1,0 +1,9 @@
+{
+    "Name": "G",
+    "Next": {
+        "Name": "L",
+        "InputType": "Scalar"
+    },
+    "Checkpoint": true,
+    "Debug": true
+}

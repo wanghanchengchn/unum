@@ -1,0 +1,27 @@
+{
+    "Name": "E",
+    "Next": [
+        {
+            "Name": "F",
+            "InputType": "Scalar"
+        },
+        {
+            "Name": "G",
+            "InputType": "Scalar"
+        },
+        {
+            "Name": "H",
+            "InputType": "Scalar"
+        },
+        {
+            "Name": "I",
+            "InputType": "Scalar"
+        },
+        {
+            "Name": "J",
+            "InputType": "Scalar"
+        }
+    ],
+    "Checkpoint": true,
+    "Debug": true
+}

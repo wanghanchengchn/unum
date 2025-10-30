@@ -1,7 +1,7 @@
 #!/bin/bash
 # Cleanup script to remove all artifacts created by build/deploy scripts
 # This script safely removes:
-#   - Local build artifacts (knative-build/, common/, .unum/)
+#   - Local build artifacts (knative-build/, common/)
 #   - Local Docker images
 #   - Knative services and related resources
 
@@ -19,7 +19,7 @@ echo "Cleanup Script for Unum real-app-1"
 echo "=========================================="
 echo ""
 echo "This script will remove:"
-echo "  1. Local build artifacts (knative-build/, common/, .unum/)"
+echo "  1. Local build artifacts (knative-build/, common/)"
 echo "  2. Local Docker images (7 images)"
 echo "  3. Knative services in the cluster (7 services)"
 echo ""
@@ -121,14 +121,6 @@ else
     echo "  ⊘ Not found: common/ (skipped)"
 fi
 
-if [ -d "$TEST_DIR/.unum" ]; then
-    rm -rf "$TEST_DIR/.unum"
-    echo "  ✓ Removed: .unum/"
-    REMOVED_COUNT=$((REMOVED_COUNT + 1))
-else
-    echo "  ⊘ Not found: .unum/ (skipped)"
-fi
-
 if [ $REMOVED_COUNT -eq 0 ]; then
     echo "  No build artifacts found to remove."
 fi
@@ -144,7 +136,7 @@ echo ""
 echo "Cleaned up:"
 echo "  - Knative services (if any existed)"
 echo "  - Local Docker images (if any existed)"
-echo "  - Build artifacts: knative-build/, common/, .unum/"
+echo "  - Build artifacts: knative-build/, common/"
 echo ""
 echo "Preserved (untouched):"
 echo "  - Source code: A/, B/, C/, D/, E/, F/, G/"

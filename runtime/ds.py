@@ -10,6 +10,7 @@ elif os.environ['FAAS_PLATFORM'] =='gcloud':
     from google.cloud import exceptions as gcloudexceptions
 else:
     import boto3
+    from botocore.exceptions import ClientError
 
 class UnumIntermediaryDataStore(object):
     

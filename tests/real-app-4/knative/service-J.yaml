@@ -1,0 +1,43 @@
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: unum-real-app-4-j
+  namespace: default
+spec:
+  template:
+    metadata:
+      annotations:
+        autoscaling.knative.dev/minScale: "1"
+        autoscaling.knative.dev/maxScale: "10"
+    spec:
+      containers:
+      - image: wanghanchengchn/unum-real-app-4-j:latest
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 8080
+        env:
+        - name: FAAS_PLATFORM
+          value: "knative"
+        - name: UNUM_INTERMEDIARY_DATASTORE_TYPE
+          value: "dynamodb"
+        - name: UNUM_INTERMEDIARY_DATASTORE_NAME
+          value: "unum-intermediate-datastore"
+        - name: GC
+          value: "False"
+        # AWS credentials for DynamoDB access
+        - name: AWS_ACCESS_KEY_ID
+          valueFrom:
+            secretKeyRef:
+              name: aws-credentials
+              key: access-key-id
+        - name: AWS_SECRET_ACCESS_KEY
+          valueFrom:
+            secretKeyRef:
+              name: aws-credentials
+              key: secret-access-key
+        - name: AWS_DEFAULT_REGION
+          value: "us-east-1"
+
+
+
+

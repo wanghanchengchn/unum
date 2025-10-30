@@ -1,0 +1,20 @@
+{
+    "Name": "C",
+    "Next": {
+        "Name": "E",
+        "InputType": {
+            "Fan-in": {
+                "Values": [
+                    "B-unumIndex-0",
+                    "C-unumIndex-1",
+                    "D-unumIndex-2"
+                ]
+            }
+        }
+    },
+    "Next Payload Modifiers": [
+        "Pop"
+    ],
+    "Checkpoint": true,
+    "Debug": true
+}

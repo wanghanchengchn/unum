@@ -19,18 +19,12 @@ echo "Project root: $UNUM_ROOT"
 echo "Test directory: $TEST_DIR"
 echo ""
 
-# Step 0: Create a unum environment
-echo "[0/6] Creating unum environment..."
+# Step 1: Create a unum environment
+echo "[1/6] Creating unum environment..."
 cd "$TEST_DIR"
 rm -rf common
 mkdir common
 cp "$RUNTIME_DIR"/* common/
-
-# Step 1: Compile the Unum workflow
-echo ""
-echo "[1/6] Compiling Unum workflow..."
-cd "$TEST_DIR"
-python -m unum-cli compile --unum-template unum-template.yaml --workflow-type step-functions --workflow-definition unum-step-functions.json
 
 # Step 2: Create build directories
 echo ""
@@ -44,7 +38,7 @@ done
 echo ""
 echo "[3/6] Copying Unum runtime files..."
 for func in "${FUNCTIONS[@]}"; do
-    cp -r "$TEST_DIR/.unum/$func"/* "$TEST_DIR/knative-build/$func/"
+    cp -r "$TEST_DIR/.my_unum/$func"/* "$TEST_DIR/knative-build/$func/"
 done
 
 # Step 4: Copy user app code
